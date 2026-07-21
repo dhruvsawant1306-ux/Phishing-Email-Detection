@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Phishing Email Detector</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="card">
+
+        <h1>🛡️ AI Phishing Email Detector</h1>
+
+        <p class="subtitle">
+            Detect phishing emails using NLP & Machine Learning
+        </p>
+
+        <form method="POST">
+
+            <label>Email Content</label>
+
+            <textarea
+                    name="email"
+                    placeholder="Paste the email here..."
+                    required>{{ email if email else '' }}</textarea>
+
+            <button type="submit">
+
+                🔍 Analyze Email
+
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result {{ color }}">
+
+            {% if color=="green" %}
+
+            <h2>✅ {{ prediction }}</h2>
+
+            {% else %}
+
+            <h2>⚠️ {{ prediction }}</h2>
+
+            {% endif %}
+
+            <p>
+
+                Confidence
+
+                <strong>{{ confidence }}%</strong>
+
+            </p>
+
+            <div class="progress">
+
+                <div class="progress-bar" style="width: {{ confidence }}%;"></div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <div class="info">
+
+            <div class="box">
+
+                <h3>Model</h3>
+
+                <p>Random Forest</p>
+
+            </div>
+
+            <div class="box">
+
+                <h3>Accuracy</h3>
+
+                <p>98.54%</p>
+
+            </div>
+
+            <div class="box">
+
+                <h3>Dataset</h3>
+
+                <p>83,448 Emails</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
