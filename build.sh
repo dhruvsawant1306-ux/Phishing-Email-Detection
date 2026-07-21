@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 
+set -e
+
+echo "Installing dependencies..."
 pip install -r requirements.txt
+pip install gdown
 
-mkdir -p dataset
+echo "Creating model folder..."
+mkdir -p model
 
-curl -L "https://drive.google.com/uc?export=download&id=180TKfpkf4V8GDjsfVUiBvFx2oMm9cdH6" -o dataset/combined_data.csv
+echo "Downloading model..."
+gdown 190KoQVJiz2DGk0DkgVtTClK1r8dGJ1H5 -O model/model.pkl
 
-python train_model.py
+echo "Downloading vectorizer..."
+gdown 1BslSs-Gu21xIdJT6-fikbYyyP-CmjDRE -O model/vectorizer.pkl
+
+echo "Done!"
